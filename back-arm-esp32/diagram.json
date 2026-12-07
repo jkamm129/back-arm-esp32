@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "author": "Jackson Kamm",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-servo", "id": "shoulder", "top": -50, "left": 200, "attrs": {} },
+    { "type": "wokwi-text", "id": "shoulder-label", "top": 0, "left": 400, "attrs": { "text": "Shoulder"} },
+    { "type": "wokwi-servo", "id": "elbow", "top": 50, "left": 200, "attrs": {} },
+    { "type": "wokwi-text", "id": "elbow-label", "top": 100, "left": 400, "attrs": { "text": "Elbow"} },
+    { "type": "wokwi-servo", "id": "wrist", "top": 150, "left": 200, "attrs": {} },
+    { "type": "wokwi-text", "id": "wrist-label", "top": 200, "left": 400, "attrs": { "text": "Wrist"} },
+    { "type": "chip-nunchuk", "id": "nunchuk", "top": 300, "left": 0, "attrs": {} }
+],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:18", "shoulder:PWM", "green", ["*", "h-20"] ],
+    [ "esp:5V", "shoulder:V+", "red", ["v20", "h0", "*", "h-40"] ],
+    [ "esp:GND.2", "shoulder:GND", "black", ["*", "h-30"] ],
+    [ "esp:19", "elbow:PWM", "green", ["*", "h-20"] ],
+    [ "esp:5V", "elbow:V+", "red", ["v20", "h0", "*", "h-40"] ],
+    [ "esp:GND.2", "elbow:GND", "black", ["*", "h-30"] ],
+    [ "esp:16", "wrist:PWM", "green", ["*", "h-20"] ],
+    [ "esp:5V", "wrist:V+", "red", ["v20", "h0", "*", "h-40"] ],
+    [ "esp:GND.2", "wrist:GND", "black", ["*", "h-30"] ],
+    [ "esp:21", "nunchuk:SCL", "blue", ["*", "h20"] ],
+    [ "esp:22", "nunchuk:SDA", "blue", ["*", "h20"] ],
+    [ "esp:5V", "nunchuk:VCC", "red", ["v20", "h0", "*", "h-40"] ],
+    [ "esp:GND.1", "nunchuk:GND", "black", ["*", "h-30"] ]
+  ],
+  "dependencies": {}
+}
