@@ -29,11 +29,3 @@ pio device monitor --baud 115200
 ```
 
 If PlatformIO does not detect the board's serial port, specify it with `--upload-port <port>` when uploading and `--port <port>` when starting the monitor.
-
-### Tests
-
-There are currently no PlatformIO unit tests in the [`test`](back-arm-esp32/test) directory. `pio run` checks that the firmware builds; when tests are added, run them with:
-
-```sh
-pio test
-```
